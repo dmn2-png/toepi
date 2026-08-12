@@ -1,7 +1,6 @@
 const prompt = require('prompt-sync')();
 
 function main() {
-    // Convertemos a resposta do prompt diretamente para número inteiro
     const menu = parseInt(prompt("Você deseja realizar qual operação matemática?\nSoma: 1\nSubtração: 2\nMultiplicação: 3\nDivisão: 4\n"));
     
     if(menu === 1) { console.log(soma()); }
@@ -10,7 +9,7 @@ function main() {
     else if(menu === 4) { console.log(divisao()); }
     else { 
         console.log("Resultado inesperado. Tente novamente.\n");
-        main(); // Reinicia a função se a opção for inválida
+        main();
     }
 }
 
@@ -36,7 +35,7 @@ function divisao() {
     const dividendo = parseFloat(prompt("Digite o primeiro número da divisão (dividendo): "));
     const divisor = parseFloat(prompt("Digite o segundo número (divisor): "));
     
-    // Validação extra para evitar divisão por zero
+   
     if (divisor === 0) {
         return "Erro: Não é possível dividir por zero.";
     }
