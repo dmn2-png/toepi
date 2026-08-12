@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        .bloco { margin-bottom: 15px; border: 1px solid #ccc; padding: 10px; max-width: 300px; }
+        input { display: block; margin: 5px 0; }
+        #resultado { font-weight: bold; color: blue; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <h2>Calculadora Super Simples</h2>
+
+    <label>Número 1:</label>
+    <input type="number" id="num1" value="0">
+
+    <label>Número 2:</label>
+    <input type="number" id="num2" value="0">
+
+   
+    <div class="bloco">
+        <p>Escolha a operação:</p>
+        <button onclick="calcular(1)">Soma</button>
+        <button onclick="calcular(2)">Subtração</button>
+        <button onclick="calcular(3)">Multiplicação</button>
+        <button onclick="calcular(4)">Divisão</button>
+    </div>
+
+
+    <div id="resultado">Resultado: </div>
+
+    <script>
+        function calcular(opcao) {
+            
+            const n1 = parseFloat(document.getElementById('num1').value);
+            const n2 = parseFloat(document.getElementById('num2').value);
+            const display = document.getElementById('resultado');
+
+            // Validação de segurança básica para campos vazios
+            if (isNaN(n1) || !isFinite(n1) || isNaN(n2) || !isFinite(n2)) {
+                display.innerText = "Resultado: Por favor, digite números válidos.";
+                return;
+            }
+
+         
+            if (opcao === 1) {
+                display.innerText = "Resultado: " + (n1 + n2);
+            } 
+            else if (opcao === 2) {
+                display.innerText = "Resultado: " + (n1 - n2);
+            } 
+            else if (opcao === 3) {
+                display.innerText = "Resultado: " + (n1 * n2);
+            } 
+            else if (opcao === 4) {
+                if (n2 === 0) {
+                    display.innerText = "Resultado: Erro (divisão por zero)";
+                } else {
+                    const quociente = Math.floor(n1 / n2);
+                    const resto = n1 % n2;
+                    display.innerText = `Resultado: O quociente é ${quociente}, e o resto é ${resto}`;
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
